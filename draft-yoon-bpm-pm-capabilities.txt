@@ -5,8 +5,8 @@
 BPM Working Group                                             B. Y. Yoon
 Internet-Draft                                                      ETRI
 Intended status: Standards Track                                  Y. You
-Expires: 6 May 2027                                            woori-net
-                                                         2 November 2026
+Expires: 4 July 2027                                           woori-net
+                                                        31 December 2026
 
 
      A YANG Data Model for Performance Monitoring (PM) Capabilities
@@ -67,7 +67,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 6 May 2027.
+   This Internet-Draft will expire on 4 July 2027.
 
 Copyright Notice
 
