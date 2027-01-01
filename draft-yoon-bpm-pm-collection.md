@@ -228,22 +228,22 @@ of {{?RFC6390}} and the IPPM framework {{?RFC2330}}.
 types map onto the result organization of the IPPM framework.
 
 ~~~~ ascii-art
-+--------------------------------------------------------------------+
-| Collection:  counts | snapshot | tidemarks                         |
-|                                                                    |
-|  +--------------+   +-------------------------------------------+  |
-|  |  Snapshot    |   | Computed Performance Metrics              |  |
-|  |              |   | (RFC 6390 Sec 5.3 / 5.3.1 aggregation)    |  |
-|  | singleton    |   |                                           |  |
-|  |              |   |   +---------------+    +----------------+ |  |
-|  | (directly    |   |   |   Counts      |    |  Tidemarks     | |  |
-|  |  sampled)    |   |   | statistic     |    |  statistic     | |  |
-|  |              |   |   |    (sum)      |    | (min / max)    | |  |
-|  |              |   |   |               |    |                | |  |
-|  +--------------+   |   +---------------+    +----------------+ |  |
-|                     +-------------------------------------------+  |
-|                                                                    |
-+--------------------------------------------------------------------+
++-------------------------------------------------------------------+
+| Collection:  counts | snapshot | tidemarks                        |
+|                                                                   |
+|  +--------------+  +-------------------------------------------+  |
+|  |  Snapshot    |  | Computed Performance Metrics              |  |
+|  |              |  | (RFC 6390 Sec 5.3 / 5.3.1 aggregation)    |  |
+|  | singleton    |  |                                           |  |
+|  |              |  |   +---------------+    +----------------+ |  |
+|  | (directly    |  |   |   Counts      |    |  Tidemarks     | |  |
+|  |  sampled)    |  |   | statistic     |    |  statistic     | |  |
+|  |              |  |   |    (sum)      |    | (min / max)    | |  |
+|  |              |  |   |               |    |                | |  |
+|  +--------------+  |   +---------------+    +----------------+ |  |
+|                    +-------------------------------------------+  |
+|                                                                   |
++-------------------------------------------------------------------+
 
 RFC 2330 Sec 11 / RFC 6390 Sec 5.6 organize results as:
   singleton = elementary "atomic" value        -> Snapshot
@@ -1479,45 +1479,45 @@ The YANG module for PM collection is defined below. It imports
 module: ietf-pm-collection
   +--rw pm-periodic-collection
      +--rw parameter-profile* [name]
-        +--rw name              profile-names
+        +--rw name            profile-names
         +--rw pm-parameter* [name]
-           +--rw name                 identityref
-           +--rw measurement-method?  identityref
+           +--rw name                  identityref
+           +--rw measurement-method?   identityref
            +--rw sampling-interval* [id]
-              +--rw id                 string
-              +--rw interval-value?    uint32
-              +--rw unit?              time-interval-unit
+              +--rw id                     string
+              +--rw interval-value?        uint32
+              +--rw unit?                  time-interval-unit
               +--rw collection-interval* [id]
-                 +--rw id              string
-                 +--rw interval-value? uint32
-                 +--rw unit?           time-interval-unit
+                 +--rw id                      string
+                 +--rw interval-value?         uint32
+                 +--rw unit?                   time-interval-unit
                  +--ro interval-data-status
-                 |  +--ro suspect-interval-flag?    boolean
-                 |  +--ro interval-status?          interval-status
-                 |  +--ro suspect-reason*           identityref
-                 |  +--ro expected-sample-count?    uint64
+                 |  +--ro suspect-interval-flag?   boolean
+                 |  +--ro interval-status?         interval-status
+                 |  +--ro suspect-reason*          identityref
+                 |  +--ro expected-sample-count?   uint64
                  |  |       {coverage-counters}?
-                 |  +--ro received-sample-count?    uint64
+                 |  +--ro received-sample-count?   uint64
                  |  |       {coverage-counters}?
-                 |  +--ro elapsed-time?             uint32
-                 |  +--ro interval-start-time?      yang:date-and-time
-                 |  +--ro interval-end-time?        yang:date-and-time
+                 |  +--ro elapsed-time?            uint32
+                 |  +--ro interval-start-time?     yang:date-and-time
+                 |  +--ro interval-end-time?       yang:date-and-time
                  +--rw collection-types
                     +--rw counts!
                     |  +--rw transient-condition-config
                     |  |  +--rw transient-threshold?   uint32
                     |  +--rw standing-condition-config
-                    |  |  +--rw standing-threshold?    uint32
-                    |  |  +--rw reset-threshold?       uint32
-                    |  +--ro collection-value?        uint32
+                    |  |  +--rw standing-threshold?   uint32
+                    |  |  +--rw reset-threshold?      uint32
+                    |  +--ro collection-value?             uint32
                     +--rw snapshot!
                     |  +--rw uniform-time-config
-                    |  |  +--rw offset-value?     uint32
-                    |  |  +--rw unit?             time-interval-unit
+                    |  |  +--rw offset-value?   uint32
+                    |  |  +--rw unit?           time-interval-unit
                     |  +--rw threshold-config
                     |  |  +--rw high-threshold?   uint32
                     |  |  +--rw low-threshold?    uint32
-                    |  +--ro collection-value?   uint32
+                    |  +--ro collection-value?      uint32
                     +--rw tidemarks!
                        +--rw threshold-config
                        |  +--rw high-threshold?   uint32
@@ -1529,34 +1529,38 @@ module: ietf-pm-collection
     +---n pm-threshold-events
        +--ro periodic-events
        |  +--ro parameter-profile* [name]
-       |     +--ro name              profile-names
+       |     +--ro name            profile-names
        |     +--ro pm-parameter* [name]
        |        +--ro name                 identityref
        |        +--ro sampling-interval* [id]
-       |           +--ro id                 string
-       |           +--ro interval-value?    uint32
-       |           +--ro unit?              time-interval-unit
+       |           +--ro id                     string
+       |           +--ro interval-value?        uint32
+       |           +--ro unit?                  time-interval-unit
        |           +--ro collection-interval* [id]
-       |              +--ro id              string
-       |              +--ro interval-value? uint32
-       |              +--ro unit?           time-interval-unit
+       |              +--ro id                string
+       |              +--ro interval-value?   uint32
+       |              +--ro unit?             time-interval-unit
        |              +--ro event-types
        |                 +--ro counts-transient
-       |                 |  +--ro event-type?      enumeration
-       |                 |  +--ro event-occurred?  boolean
-       |                 |  +--ro event-time?      yang:date-and-time
+       |                 |  +--ro event-type?       enumeration
+       |                 |  +--ro event-occurred?   boolean
+       |                 |  +--ro event-time?
+       |                 |          yang:date-and-time
        |                 +--ro counts-standing
-       |                 |  +--ro event-type?      enumeration
-       |                 |  +--ro event-occurred?  boolean
-       |                 |  +--ro event-time?      yang:date-and-time
+       |                 |  +--ro event-type?       enumeration
+       |                 |  +--ro event-occurred?   boolean
+       |                 |  +--ro event-time?
+       |                 |          yang:date-and-time
        |                 +--ro snapshot
-       |                 |  +--ro event-type?      enumeration
-       |                 |  +--ro event-occurred?  boolean
-       |                 |  +--ro event-time?      yang:date-and-time
+       |                 |  +--ro event-type?       enumeration
+       |                 |  +--ro event-occurred?   boolean
+       |                 |  +--ro event-time?
+       |                 |          yang:date-and-time
        |                 +--ro tidemarks
-       |                    +--ro event-type?      enumeration
-       |                    +--ro event-occurred?  boolean
-       |                    +--ro event-time?      yang:date-and-time
+       |                    +--ro event-type?       enumeration
+       |                    +--ro event-occurred?   boolean
+       |                    +--ro event-time?
+       |                            yang:date-and-time
        +--ro non-periodic-events
           +--ro BUT-event
           |  +--ro event-occurred?   boolean
