@@ -181,10 +181,10 @@ the same way.
    +--------------------------------------------------------+
    |  Core documents (technology-neutral)                   |
    |                                                        |
-   |  (1) ietf-pm-collection  <----  (2) ietf-pm-interval-  |
-   |      PM collection     imports      capabilities       |
-   |      (base identity                 (augments          |
-   |       performance-parameter)         RFC 9196)         |
+   |  (1) ietf-pm-collection <---- (2) ietf-pm-capabilities |
+   |      PM collection    imports     PM capabilities      |
+   |      (base identity               (augments            |
+   |       performance-parameter)       RFC 9196)           |
    +--------------------------------------------------------+
                ^                               ^
                | imports                       | advertises
